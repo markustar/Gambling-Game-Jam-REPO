@@ -3,16 +3,19 @@ using System.Collections.Generic;
 
 public class AuctionManager : MonoBehaviour
 {
-    public GameObject auctionObject;
     public int currentLevel;
-    public int objectPickUpChance;
+    public int whatPlayerPicked;
+    public int whatEnemyPicked;
 
-    public List<int> basePickUpChance;
+
     [SerializeField] private float statsMultiplayer;
+
+    private List<GameObject> playersObjects = new List<GameObject>();
+    private List<GameObject> enemiesObjects = new List<GameObject>();
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        basePickUpChance = new List<int> {3,5,8,12,17,23,30,40,52,68,100};
         statsMultiplayer = 0.4f + 0.2f * currentLevel;
     }
 
@@ -20,5 +23,12 @@ public class AuctionManager : MonoBehaviour
     {
         currentLevel += 1;
     }
+
+    public void SetPlayerChoice(int x)
+    {
+        whatPlayerPicked = x;
+    }
+
+
 
 }
